@@ -1,6 +1,6 @@
 # Two Earth-sized transiting planet candidates from unpromoted TESS detections: an inner companion to TOI-1630 b and a planet around TIC 260608820
 
-**Author:** AUTHOR_NAME (AUTHOR_AFFILIATION), contact: AUTHOR_CONTACT
+**Author:** Sumanik Singh (Independent researcher), contact: sumaniksingh@gmail.com
 **Status:** planet candidates, not validated planets. Preprint and data release, December 2026.
 
 ## Summary
@@ -64,7 +64,7 @@ The search, vetting, analysis code, figures and first draft of this text were pr
 
 If you use these candidates, please cite this record (see [`CITATION.cff`](CITATION.cff)). The DOI will be added once it is minted:
 
-> AUTHOR_NAME (2026). *Two Earth-sized transiting planet candidates from unpromoted TESS detections: an inner companion to TOI-1630 b and a planet around TIC 260608820.* Zenodo. DOI: to be added.
+> Singh, S. (2026). *Two Earth-sized transiting planet candidates from unpromoted TESS detections: an inner companion to TOI-1630 b and a planet around TIC 260608820.* Zenodo. DOI: to be added.
 
 For the GJ 237 A candidate, cite Fraser (2026), 10.5281/zenodo.23249265.
 

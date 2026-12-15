@@ -3,11 +3,12 @@ message: "If you use these candidates or this data, please cite it as below."
 title: "Two Earth-sized transiting planet candidates from unpromoted TESS detections: an inner companion to TOI-1630 b and a planet around TIC 260608820"
 type: dataset
 authors:
-  - family-names: "AUTHOR_FAMILY_NAME"
-    given-names: "AUTHOR_GIVEN_NAME"
-    affiliation: "AUTHOR_AFFILIATION"
+  - family-names: "Singh"
+    given-names: "Sumanik"
+    affiliation: "Independent researcher"
+    email: "sumaniksingh@gmail.com"
     # orcid: "https://orcid.org/0000-0000-0000-0000"
-date-released: "2026-12-11"
+date-released: "2026-12-15"
 version: "1.0.0"
 license: CC-BY-4.0
 keywords: [TESS, exoplanets, transit, planet candidates, TOI-1630, TIC 260608820]
