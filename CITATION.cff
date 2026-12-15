@@ -10,6 +10,7 @@ authors:
     # orcid: "https://orcid.org/0000-0000-0000-0000"
 date-released: "2026-12-15"
 version: "1.0.0"
+doi: "10.5281/zenodo.25257904"
 license: CC-BY-4.0
 keywords: [TESS, exoplanets, transit, planet candidates, TOI-1630, TIC 260608820]
 references:
