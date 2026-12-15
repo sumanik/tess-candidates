@@ -11,6 +11,18 @@ authors:
 date-released: "2026-12-15"
 version: "1.0.0"
 doi: "10.5281/zenodo.25257904"
+repository-code: "https://github.com/sumanik/tess-candidates"
+preferred-citation:
+  type: article
+  title: "Two Earth-sized transiting planet candidates from unpromoted TESS detections: an inner companion to TOI-1630 b and a planet around TIC 260608820"
+  authors:
+    - family-names: "Singh"
+      given-names: "Sumanik"
+      affiliation: "Independent researcher"
+  year: 2026
+  publisher:
+    name: "Zenodo"
+  doi: "10.5281/zenodo.25258097"
 license: CC-BY-4.0
 keywords: [TESS, exoplanets, transit, planet candidates, TOI-1630, TIC 260608820]
 references:
