@@ -1,0 +1,5 @@
+import lightkurve as lk, numpy as np, warnings, collections; warnings.filterwarnings('ignore')
+sr = lk.search_lightcurve('TIC 367853801')
+c = collections.defaultdict(set)
+for m, a in zip(sr.table['mission'], sr.table['author']): c[a].add(int(m.split()[-1]))
+for a, s in c.items(): print(a, sorted(s))

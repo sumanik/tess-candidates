@@ -1,0 +1,6 @@
+@page { size: A4; margin: 18mm 16mm; }
+body { font-family: "DejaVu Serif", serif; font-size: 10pt; line-height: 1.35; }
+h1.title { font-size: 15pt; text-align: center; } p.author, p.date { text-align: center; margin: 2px; }
+h1 { font-size: 12pt; margin-top: 14px; } table { border-collapse: collapse; font-size: 8.3pt; margin: 6px 0; }
+td, th { border: 1px solid #bbb; padding: 2px 4px; } figure { margin: 10px 0; page-break-inside: avoid; } img { max-width: 100%; }
+figcaption { font-size: 8.5pt; }

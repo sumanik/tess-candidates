@@ -1,0 +1,12 @@
+{
+ "col": {
+  "shift_mpix": 0.017799791715889433,
+  "random_sigma": 0.4398004969377832,
+  "frac_larger": 0.563
+ },
+ "row": {
+  "shift_mpix": 0.2504049422156523,
+  "random_sigma": 7.049790450395215,
+  "frac_larger": 0.0
+ }
+}

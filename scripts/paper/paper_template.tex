@@ -1,0 +1,372 @@
+\documentclass[twocolumn]{aastex631}
+\usepackage{amsmath}
+\shorttitle{Two Earth-sized TESS candidates from unpromoted TCEs}
+\shortauthors{AUTHOR\_NAME}
+\begin{document}
+\title{Two Earth-sized transiting planet candidates from unpromoted TESS detections: an inner companion to TOI-1630\,b and a planet around TIC 260608820}
+\author{AUTHOR\_NAME}
+\affiliation{AUTHOR\_AFFILIATION}
+\email{AUTHOR\_CONTACT}
+
+\begin{abstract}
+We searched the TESS 2-min light curves of 2\,583 bright (TESS magnitude $T<10$) Sun-like and cooler dwarfs, each observed in at least eight sectors, for transiting planets that are neither TESS Objects of Interest (TOIs) nor community TOIs. We used three channels: single transits, threshold-crossing events (TCEs) of the SPOC multi-sector searches that were never promoted to TOIs, and additional periodic signals around TOI hosts. We calibrated each channel against inverted and per-sector time-scrambled light curves. Two signals survive. Around the G9/K0 dwarf TOI-1630, host of the confirmed sub-Neptune TOI-1630\,b (12.06\,d), <<a_ntr>> transits in <<a_nsec>> sectors give a $4.573819$-d candidate of $<<a_Rp>>$ Earth radii ($R_\oplus$), interior to the known planet. Around the G5 dwarf TIC 260608820, <<b_ntr>> transits in <<b_nsec>> sectors give a $4.375585$-d candidate of $<<b_Rp>>\,R_\oplus$. With a conservative allowance for correlated noise the signals have signal-to-noise ratios (S/N) of <<a_snrfp>> and <<b_snrfp>>; none of 3\,000 randomly phased boxes is as deep, and each beats every one of 20 per-sector-scrambled copies of its light curve. Depths agree between seasons and cameras and in simple-aperture flux. Neither signal shows an odd--even difference, a secondary eclipse or an alias. Fitting the TESS pixel response function to the difference images places each source within $1\sigma$ of its target. The statistical validation code TRICERATOPS gives false-positive probabilities (FPP) of $<<fpp_a>>$ for TOI-1630 (with archival speckle imaging) and $<<fpp_b>>$ for TIC 260608820 (no imaging yet). We also independently recover the 29.29-d candidate around GJ\,237 that Fraser (2026) first reported. We document two false positives: a long-period pair of single transits that difference imaging traces to an eclipsing binary $85''$ away, and a 14.8-d community TOI in the GJ\,237 field. We present the two signals as planet candidates and give the transit times and observations that would validate them. Finally, we describe the changes to our method that made the second candidate visible: above all, using every available sector rather than the most recent twenty.
+\end{abstract}
+\keywords{planets and satellites: detection --- techniques: photometric --- methods: statistical --- stars: individual: TOI-1630, TIC 260608820}
+
+\section{Introduction}
+The Transiting Exoplanet Survey Satellite \citep[TESS;][]{Ricker2015} has observed most of the sky for more than eight years. Every few months the Science Processing Operations Center (SPOC) pipeline \citep{Jenkins2016} searches the 2-min light curves of pre-selected stars in multi-sector runs that combine all sectors observed so far. A periodic signal above the detection threshold becomes a threshold-crossing event (TCE), which the Data Validation module fits and tests \citep{Twicken2018,Li2019}. TCEs that the TESS team judges planetary become TESS Objects of Interest (TOIs) \citep{Guerrero2021}. Shallow signals reach the threshold only after many sectors, so they tend to appear first in the latest multi-sector runs, and many are never vetted. Their TCE tables are public, which makes them a natural place for independent follow-up \citep{Fraser2026}.
+
+Here we report two such TCEs, both small and both on bright stars. One lies on TOI-1630, which already hosts a confirmed planet \citep{Crossfield2025}. A second transiting candidate on the same star is much less likely to be a false positive than an isolated one \citep{Lissauer2012}, and the host already has the high-resolution imaging and spectroscopy that a validation needs. The other lies on TIC 260608820, near the southern continuous viewing zone, which TESS has observed in 34 sectors at 2-min cadence.
+
+We searched for previous reports of both signals. The TOI-1630 signal is listed, with its SPOC period, as the top-ranked entry of a public table of follow-up TCEs in an independent GitHub survey \citep{ahrazzle2026}, flagged because of a close neighbour, but it is not claimed or analysed there. A user upload from 2019 on the Exoplanet Follow-up Observing Program website (ExoFOP) shows one sector of the TIC 260608820 light curve labelled ``possible planets'', without a period or analysis; we cannot tell what signal it referred to. Neither signal is a TOI or a CTOI, and we have not found either in the literature. We refer to the signals by host and period. If validated they would become TOI-1630\,c and TIC 260608820\,b; we do not use these letters, which are reserved for validated planets.
+
+Section~\ref{sec:survey} describes the survey and its calibration, Sect.~\ref{sec:data} the data and Sect.~\ref{sec:stars} the stars. Section~\ref{sec:analysis} gives the analysis, Sect.~\ref{sec:results} the results and Sect.~\ref{sec:disc} the discussion, including what we would change in the method. Table~\ref{tab:notation} lists the symbols and abbreviations we use.
+
+\begin{table*}
+\caption{Symbols and abbreviations.\label{tab:notation}}
+\footnotesize
+\begin{tabular}{@{}lp{0.29\textwidth}@{\hspace{1.5em}}lp{0.29\textwidth}@{}}
+\hline\hline
+\multicolumn{4}{@{}l}{\emph{Stars and planets}}\\
+$T$; $V$; $G$ & TESS, Johnson $V$ and Gaia $G$ magnitudes & $R_\oplus$; $M_\oplus$ & Earth radius; Earth mass \\
+$G_{BP}-G_{RP}$; $J$; $K_s$ & Gaia colour; 2MASS near-infrared magnitudes & $R_p$ & Planet radius \\
+$T_{\rm eff}$ & Stellar effective temperature & $R_p/R_\star$ & Planet-to-star radius ratio \\
+$\log g$ & Surface gravity ($g$ in cm\,s$^{-2}$) & $(R_p/R_\star)^2$ & Transit depth expected without limb darkening \\
+$[{\rm M/H}]$ & Metallicity (logarithmic, relative to the Sun) & $a$; $a/R_\star$ & Orbital semi-major axis; the same in stellar radii \\
+$R_\star$; $M_\star$; $L_\star$ & Stellar radius, mass, luminosity & $b$ & Impact parameter (sky-projected distance of the planet from the stellar centre at mid-transit, in stellar radii) \\
+$R_\odot$; $M_\odot$; $L_\odot$ & Solar radius, mass, luminosity & $S_\oplus$ & Insolation received by the Earth \\
+$\rho_\star$ & Mean stellar density & $T_{\rm eq}$ & Planet equilibrium temperature \\
+$E(B-V)$ & Interstellar reddening & $K$ & Radial-velocity semi-amplitude \\
+$\mu_{\alpha*}$, $\mu_\delta$ & Proper motion in RA and Dec & $q_1$, $q_2$ & Limb-darkening coefficients \citep{Kipping2013} \\
+\multicolumn{4}{@{}l}{\emph{Transits and statistics}}\\
+$P$ & Orbital period & $\beta$ & Factor by which correlated noise inflates white-noise uncertainties \\
+$T_0$; $T_c$ & Reference mid-transit time; predicted mid-transit time & $\sigma$ & Standard deviation; ``$n\sigma$'' is a Gaussian-equivalent significance \\
+$T_{14}$ & Transit duration, first to fourth contact & $p$ & Probability of a $\chi^2$ at least as large if the depths are constant \\
+BJD$_{\rm TDB}$ & Barycentric Julian Date, Barycentric Dynamical Time & $\chi^2$; dof & Chi-squared; degrees of freedom \\
+BTJD & TESS BJD, BJD$_{\rm TDB}-2457000$ & S/N & Signal-to-noise ratio \\
+ppm; ppt & Parts per million; parts per thousand of the stellar flux & FPP; NFPP & False-positive probability; nearby false-positive probability (signal from a resolved neighbour) \\
+au; pc; mas & Astronomical unit; parsec; milliarcsecond & TP, STP, NTP, EB & TRICERATOPS scenarios (Table~\ref{tab:fpp}) \\
+$''$ & Arcsecond (one TESS pixel is $21''$) & Mahal. & Mahalanobis distance (Sect.~\ref{sec:loc}) \\
+\multicolumn{4}{@{}l}{\emph{Missions, pipelines and data products}}\\
+TESS & Transiting Exoplanet Survey Satellite & TCE & Threshold-crossing event: a SPOC detection above threshold \\
+SPOC & Science Processing Operations Center pipeline & TOI; CTOI & TESS Object of Interest; community TOI \\
+TIC & TESS Input Catalog & BLS & Box least squares periodogram \\
+SAP; PDCSAP & Simple-aperture photometry; the same after Presearch Data Conditioning & PRF & Pixel response function \\
+CROWDSAP & SPOC estimate of the fraction of aperture flux from the target & FFI & Full-frame image \\
+MAST & Mikulski Archive for Space Telescopes & ExoFOP & Exoplanet Follow-up Observing Program website \\
+Gaia DR3 & Gaia Data Release 3 & RUWE & Renormalised unit weight error (Gaia) \\
+RV & Radial velocity & CHEOPS & CHaracterising ExOPlanet Satellite \\
+TRES & Tillinghast Reflector Echelle Spectrograph & `Alopeke & Speckle imager on Gemini-North \\
+\hline
+\end{tabular}
+\end{table*}
+
+\section{The survey}\label{sec:survey}
+\subsection{Sample}
+From the headers of the SPOC 2-min light curves of Sectors 1--109 we selected stars with TESS Input Catalog \citep[TIC;][]{Stassun2019} values of surface gravity $\log g>4.1$ (cgs), stellar radius $R_\star<1.3\,R_\odot$ (solar radii), effective temperature $2800<T_{\rm eff}<6500$\,K and TESS magnitude $T<10$, observed in at least eight sectors: 2\,583 stars. We removed the transits of all TOIs and CTOIs on each star (ExoFOP tables of 2026 December 10--11). Each sector was binned to 10 min and detrended with a 1-d biweight filter \citep{Hippke2019}.
+
+\subsection{Three search channels}
+\emph{A.~Single transits.} A box matched filter (1--11\,h) with a per-sector, per-duration red-noise factor gave 5\,562 events with signal-to-noise ratio (S/N) above 7 on 1\,456 stars. We kept events with a box-like shape, at least 0.25\,d from a data gap, no centroid or background excursion, and agreement between raw and detrended depth. We also required that no excess of other stars showed a dip at the same time. This common-mode veto removed most spacecraft systematics. Twenty-two events survived. Running the same chain on the inverted light curves ($2-f$, where $f$ is the normalised flux) gave 23, so this channel is at its noise floor; by eye most survivors are scattered light or spot dips. One star had two consistent events (Sect.~\ref{sec:duo}).
+
+\emph{B.~Unpromoted SPOC TCEs.} We collected all 133 public SPOC TCE tables (340\,781 TCEs). Of the 6\,700 multi-sector TCEs on sample stars, 4\,485 matched no TOI or CTOI ephemeris, period aliases included. Cuts on model S/N\,$>9$, at least three transits, planet radius $R_p<8\,R_\oplus$ (Earth radii) and a Data Validation centroid offset below $3\sigma$ left 291. We checked each one in our own photometry for per-transit consistency, odd--even depth, secondary eclipse, box versus sinusoid fit, and detection in both halves of the data. Five passed: a spotted star, a signal too long for its period, and three candidates. They are the 29.29-d signal on GJ\,237 that \citet{Fraser2026} had already reported (Sect.~\ref{sec:gj237}) and the two signals of this paper. This channel gave by far the best yield per CPU-hour.
+
+\emph{C.~Extra planets around TOI hosts.} Box least squares (BLS) from 0.5 to 40\,d on 122 TOI hosts, with all known signals masked, gave 15 signals with S/N 7.4--9.6 that passed the same fold checks. That is close to what the number of trials produces by chance. We later ran all 15 through the tests of Sect.~\ref{sec:tests} and put the seven with S/N above 5.3 through the scramble test of Sect.~\ref{sec:scramble}. Three passed. Two of them had already been reported, as TOI-802.02 (5.67\,d) and TOI-220.02 (5.29\,d), by \citet{Doos2026a,Doos2026b}, and we do not claim them. The third, on TOI-1437 (23.95\,d), passed only narrowly and has no SPOC detection; it stays on a watch list. The signals on TOI-1611, TOI-6085, TOI-1751 and TOI-7389 failed.
+
+\subsection{Empirical false-alarm calibration}\label{sec:scramble}
+For each surviving periodic signal we ran BLS (0.7--35\,d, 20-min bins) on the real light curve and on 20 copies in which each sector was circularly shifted in time by a random amount. The shifts keep the noise properties of each sector but destroy any signal that repeats across sectors. For a fair comparison we use the highest S/N that each scrambled copy reaches anywhere within $P/1.6$ to $1.6P$ of the candidate period $P$. A real signal should beat all 20. This test is independent of any noise model, and unlike TRICERATOPS it tests whether the signal is astrophysical at all.
+
+\section{Data}\label{sec:data}
+\subsection{TESS photometry and pipeline detections}
+We used the SPOC Presearch Data Conditioning simple-aperture photometry \citep[PDCSAP;][]{Smith2012,Stumpe2012} of every sector observed at 2-min cadence (Table~\ref{tab:data}). We also used the simple-aperture photometry (SAP), flux-weighted centroids, quality flags and target pixel files, all from the Mikulski Archive for Space Telescopes (MAST).
+
+The TOI-1630 signal is TCE 3 of the SPOC run of Sectors 14--78 (period 4.57377\,d, 39 transits, model S/N 8.1) and TCE 4 of the run of Sectors 14--86 (53 transits, S/N 9.7). The TIC 260608820 signal is TCE 2 of the run of Sectors 1--39 (4.3755\,d, 135 transits, S/N 7.6) and TCE 1 of the run of Sectors 1--96 (181 transits, S/N 9.1). Neither has become a TOI. TIC 260608820 was also observed in Sectors 61--69 and 97--98 in full-frame images (FFIs) only, which we have not used.
+
+\begin{deluxetable*}{lllcccc}
+\tablecaption{TESS 2-min data used.\label{tab:data}}
+\tablehead{\colhead{Star} & \colhead{Sectors} & \colhead{Cameras} & \colhead{Transits used} & \colhead{CROWDSAP} & \colhead{2-min scatter (ppm)}}
+\startdata
+TOI-1630 & <<a_secs>> & 3, 4 & <<a_ntr>> & <<a_crowd>> & <<a_scat>> \\
+TIC 260608820 & <<b_secs>> & 4 & <<b_ntr>> & <<b_crowd>> & <<b_scat>> \\
+\enddata
+\tablecomments{CROWDSAP is the SPOC estimate of the fraction of the flux in the aperture that comes from the target, averaged over sectors. ppm: parts per million. The scatter is $1.4826$ times the median absolute deviation of the detrended 2-min flux (median over sectors). Transits used are those with at least 60\% of the in-transit and surrounding out-of-transit cadences; for TOI-1630, transits overlapping a transit of TOI-1630\,b are excluded from the tests.}
+\end{deluxetable*}
+
+\subsection{High-resolution imaging and spectroscopy}
+TOI-1630 was observed with the speckle imager `Alopeke on Gemini-North at 562 and 832\,nm on 2021 October 17 \citep{Howell2011,Scott2021}, reaching a magnitude contrast $\Delta m_{832}=6.2$ at $0.5''$, and with the SAI 2.5-m speckle polarimeter at 880\,nm on 2020 October 26 \citep{Safonov2017}, reaching $\Delta m=6.9$ at $1''$. No companion was reported. We use the 832-nm contrast curve posted on ExoFOP. Two spectra from the Tillinghast Reflector Echelle Spectrograph (TRES), from 2020 January--February, analysed with the Stellar Parameter Classification code \citep{Buchhave2012}, give $T_{\rm eff}=5478\pm50$ and $5465\pm50$\,K, $\log g=4.65$ and 4.63, and metallicity [M/H]$\,=-0.07$ and $-0.05$. Seeing-limited photometry of TOI-1630\,b transits from 2020--2021 is also on ExoFOP; it does not cover transits of the new candidate.
+
+TIC 260608820 has no high-resolution imaging, spectroscopy or ground-based photometry on ExoFOP.
+
+\subsection{Astrometry}
+Gaia Data Release 3 (DR3; \citealt{Gaia2016,Gaia2023}) gives renormalised unit weight errors \citep[RUWE;][]{Lindegren2021} of <<a_ruwe>> and <<b_ruwe>> and no non-single-star solution for either star. It measured radial velocities (RVs) over 14 and 17 epochs \citep{Katz2023}, with probabilities of constancy of <<a_rvp>> and <<b_rvp>>. For TIC 260608820, however, <<b_ipd>>\% of the Gaia scans show a double-peaked image (\texttt{ipd\_frac\_multi\_peak}), against 0\% for TOI-1630. This is a common sign of a companion closer than about $1''$, and it matters for the false-positive analysis (Sect.~\ref{sec:res2606}). TOI-1630 has a co-moving neighbour, TIC 317597579 ($T=11.07$, $40''$ away), whose parallax ($15.17$ vs.\ $15.15$\,mas) and proper motion match.
+
+\section{The stars}\label{sec:stars}
+Table~\ref{tab:stars} lists the stellar parameters. We computed the luminosity from the Gaia $G$ magnitude, the parallax and the bolometric correction of \citet{Andrae2018}. We adopted a reddening $E(B-V)=0$ for TOI-1630 (66\,pc) and $0.027$ for TIC 260608820 (TIC value). We derived the radius from the Stefan--Boltzmann law and the mass from the relations of \citet{Torres2010}, iterating on $\log g$, and propagated all uncertainties by Monte Carlo. For TOI-1630 we used the mean TRES $T_{\rm eff}$ and [M/H], with the $T_{\rm eff}$ uncertainty raised to 2\% \citep{Tayar2022}. For TIC 260608820 we used the TIC photometric $T_{\rm eff}$ and a broad [M/H] prior. The $\log g$ implied by mass and radius agrees with the spectroscopic value for TOI-1630 (4.64). TOI-1630 is a slightly metal-poor G9/K0 dwarf at 66\,pc and TIC 260608820 a G5 dwarf at 122\,pc.
+
+\begin{deluxetable}{lcc}
+\tablecaption{Stellar parameters.\label{tab:stars}}
+\tablehead{\colhead{} & \colhead{TOI-1630} & \colhead{TIC 260608820}}
+\startdata
+TIC & 317597583 & 260608820 \\
+Gaia DR3 & 2233231540491361408 & 5495439659148581632 \\
+Parallax (mas) & $<<a_plx>>$ & $<<b_plx>>$ \\
+Distance (pc) & $<<a_dist>>$ & $<<b_dist>>$ \\
+$\mu_{\alpha*},\mu_\delta$ (mas\,yr$^{-1}$) & $<<a_pm>>$ & $<<b_pm>>$ \\
+RUWE & <<a_ruwe>> & <<b_ruwe>> \\
+Gaia RV (km\,s$^{-1}$) & $<<a_rv>>$ & $<<b_rv>>$ \\
+$G$; $G_{BP}-G_{RP}$ & <<a_G>>; <<a_bprp>> & <<b_G>>; <<b_bprp>> \\
+$T$; $V$ & <<a_Tmag>>; <<a_V>> & <<b_Tmag>>; <<b_V>> \\
+$J$; $K_s$ & <<a_J>>; <<a_K>> & <<b_J>>; <<b_K>> \\
+$T_{\rm eff}$ (K) & $<<a_teff>>$ & $<<b_teff>>$ \\
+$[{\rm M/H}]$ & $<<a_feh>>$ & $<<b_feh>>$ \\
+$\log g$ (cgs) & $<<a_logg>>$ & $<<b_logg>>$ \\
+$R_\star$ ($R_\odot$) & $<<a_R>>$ & $<<b_R>>$ \\
+$M_\star$ ($M_\odot$) & $<<a_M>>$ & $<<b_M>>$ \\
+$\rho_\star$ (g\,cm$^{-3}$) & $<<a_rho>>$ & $<<b_rho>>$ \\
+$L_\star$ ($L_\odot$) & $<<a_L>>$ & $<<b_L>>$ \\
+\enddata
+\tablecomments{Astrometry and $G$ photometry from Gaia DR3; $T$, $V$, $J$, $K_s$ from the TIC; $T_{\rm eff}$ and [M/H] of TOI-1630 from the TRES spectra on ExoFOP, of TIC 260608820 from the TIC (photometric). Other parameters derived as described in Sect.~\ref{sec:stars}.}
+\end{deluxetable}
+
+\section{Analysis}\label{sec:analysis}
+The same code analysed both systems. TOI-1630\,b serves as a control throughout. Its signal is about five times deeper than the candidates', and it was validated independently.
+
+\subsection{Light curves}
+We removed cadences with non-zero quality flags and detrended each sector with a time-windowed biweight filter \citep{Hippke2019} of width $\max(0.75\,{\rm d},3T_{14})$, where $T_{14}$ is the transit duration from first to fourth contact, with the transits of all known signals and of the candidate masked when computing the trend. We removed upward outliers more than five times the robust scatter above the trend. A second detrending, with the same window and no masks, was used for the blind searches and the false-alarm tests. All tests use every 2-min sector available; in the original vetting, the TIC 260608820 analysis was limited to the 20 most recent sectors (Sect.~\ref{sec:lessons}).
+
+\subsection{Tests of each signal}\label{sec:tests}
+The tests use a box-shaped depth measurement: the mean flux in the central 80\% of the transit compared with the flux 1--3 transit durations on either side. We measured this depth for all transits together, per transit, per observing season, per camera, for odd and even transits, and in SAP flux. We also measured it at phase 0.5, at every other phase of the orbit, and at the extra epochs that periods of $P/2$ to $P/10$ would imply. We searched each light curve with a BLS periodogram \citep{Kovacs2002} from 1 to 40\,d, with trial durations of 0.6--1.3 times the candidate's. Finally, we measured the in-transit shift of the flux-weighted centroid.
+
+Correlated noise enters through a factor $\beta$ by which the white-noise uncertainties are multiplied. We estimated it in two ways. The full-phase $\beta$ is the standard deviation of the depth S/N measured at every phase of the orbit away from the transit. The time-averaging $\beta$ compares the scatter of the out-of-transit residuals binned to the transit duration with the white-noise expectation \citep{Pont2006,Winn2008}, floored at 1. Table~\ref{tab:tests} gives the S/N and the consistency tests with both. As a check that does not depend on a noise model, we compared the depth at the candidate's ephemeris with the depths at 3\,000 randomly chosen phases of the same period. Because the boxes overlap, these correspond to only $P/T_{14}\approx40$--50 independent trials. The per-sector scramble test of Sect.~\ref{sec:scramble} complements this: it asks whether any period near the candidate's could have produced a peak as high by chance.
+
+\subsection{Pixel-level localisation}\label{sec:loc}
+Following \citet{Bryson2013} and \citet{Fraser2026}, we fitted the TESS pixel response function (PRF) to difference images. For every transit fully covered by a 2-min target pixel file, we subtracted the mean in-transit image (within $0.4T_{14}$ of mid-transit) from the mean of the images 0.75--1.75\,$T_{14}$ before and after it, and averaged the transits of each sector. The same was done at random epochs that avoid all known signals. For each sector we drew 60 null averages, each from as many random epochs as there were transits, and used them to estimate the per-pixel noise.
+
+The PRF of each sector came from the TESS PRF models on MAST, interpolated to the target's position on the detector. We moved the Gaia DR3 positions of all stars within $0.09^\circ$ to the sector epoch with their proper motions and registered them to the mean image by fitting all stars brighter than $T_{\rm target}+5$ at once, with a free common shift. The shifts were below 0.15 pixel in every sector. We then fitted all sectors' difference images together with a single point source at a free sky position, with a non-negative flux decrement proportional to the target's registered flux in each sector and a free constant per sector.
+
+We tested each star that could produce the signal (one whose eclipse would need to be shallower than 100\% to give the observed depth) in two ways. The first uses the covariance of 300 bootstrap fits, in which the best-fitting model was added to randomly chosen null averages and refitted from a random start within $6''$. The distance of each star from the fitted position, measured in units of this covariance (the Mahalanobis distance), is converted to a Gaussian significance. The second uses the increase in $\chi^2$ when the source is placed on the star, divided by a factor that calibrates the per-pixel $\chi^2$ for correlated noise. This factor is the median, over the bootstrap fits, of the $\chi^2$ at the true position minus the minimum $\chi^2$, divided by the median of a $\chi^2$ distribution with two degrees of freedom. It is <<calib_lo>>--<<calib_hi>> for the candidates. The calibrated $\chi^2$ test cannot exceed the calibrated detection significance of the difference signal itself. We regard a star as excluded only if both tests put it at $3\sigma$ or more.
+
+We ran the method first on TOI-1630\,b. It places the source $<<c_locm>>\sigma$ from TOI-1630 with a $1\sigma$ uncertainty of about $<<c_s>>''$, detects the signal at $<<c_locdet>>\sigma$ after calibration, and excludes all <<c_n>> neighbours able to produce it.
+
+\subsection{Transit fits}
+We fitted each light curve with batman \citep{Kreidberg2015} models sampled with emcee \citep{ForemanMackey2013}, using all data within three transit durations of each transit, on circular orbits. For TOI-1630 the candidate and TOI-1630\,b were fitted together. The free parameters were, for each planet, the period, a reference mid-transit time $T_0$ near the middle of the data, the radius ratio $R_p/R_\star$ and the impact parameter $b$; the stellar density $\rho_\star$, with a Gaussian prior from Table~\ref{tab:stars}; the quadratic limb-darkening coefficients $q_1$ and $q_2$ in the parametrisation of \citet{Kipping2013}, with Gaussian priors of width 0.15 centred on approximate TESS-band values \citep{Claret2017}; and a white-noise scale factor per season. We used <<a_nw>> walkers and <<a_nst>> steps for TOI-1630 and <<b_nw>> walkers and <<b_nst>> steps for TIC 260608820, and discarded the first third. The chains are <<a_ntau>> and <<b_ntau>> autocorrelation times long after burn-in. That gives roughly <<a_nind>> and <<b_nind>> independent samples, enough for the medians and 68\% intervals we quote. The fits treat the noise as white within each season, so their uncertainties on period and epoch may be too small by up to the factor $\beta$; we inflate the timing uncertainties of the predicted transits accordingly. To check that the transit shape agrees with the star, we refitted each candidate alone with a flat prior on $\log\rho_\star$ and compared the implied stellar density with Table~\ref{tab:stars}.
+
+\subsection{False-positive probabilities}
+We used TRICERATOPS \citep{Giacalone2021,Giacalone2022} to compute the false-positive probability (FPP), the probability that the signal is not a planet transiting the target, and the nearby false-positive probability (NFPP), the probability that it comes from a resolved neighbouring star. The inputs were the phase-folded light curve within $\pm0.31$\,d of mid-transit; the TIC stars within 10 pixels; the SPOC apertures of the four most recent sectors; and, for TOI-1630, the 832-nm `Alopeke contrast curve. We ran it three times for each candidate with $10^6$ draws and different random seeds, and report the mean and standard deviation. For TOI-1630 we also ran it without the contrast curve.
+
+\section{Results}\label{sec:results}
+Figure~\ref{fig:transits} shows the transits and Table~\ref{tab:tests} the tests. The fitted parameters are in Table~\ref{tab:fit}, the pixel analysis in Fig.~\ref{fig:pixel}, the false-alarm tests in Fig.~\ref{fig:methods} and the false-positive probabilities in Table~\ref{tab:fpp}.
+
+\begin{figure*}
+\plotone{fig_transits.pdf}
+\caption{TESS 2-min photometry of the two candidates. Left: each observing season phase-folded in 30-min bins and offset vertically, with the adopted model (red). Right: all transits phase-folded, with 2-min data (grey), 15-min bins (black), the adopted model (red) and the residuals. For TOI-1630 the transits of TOI-1630\,b are masked.\label{fig:transits}}
+\end{figure*}
+
+\begin{deluxetable*}{lcc}
+\tablecaption{Tests of the candidates. Depths are box depths in PDCSAP flux, in ppm; their uncertainties include the full-phase $\beta$.\label{tab:tests}}
+\tablehead{\colhead{Test} & \colhead{TOI-1630} & \colhead{TIC 260608820}}
+\startdata
+Transits used & <<a_ntr>> & <<b_ntr>> \\
+Box depth & $<<a_box>>$ & $<<b_box>>$ \\
+$\beta$: full phase; time averaging & <<a_bfp>>; <<a_bta>> & <<b_bfp>>; <<b_bta>> \\
+S/N: full-phase; time-averaging $\beta$ & <<a_snrfp>>; <<a_snrta>> & <<b_snrfp>>; <<b_snrta>> \\
+Random phases: signif.; deeper & <<a_rps>>$\sigma$; <<a_rpd>> of 3\,000 & <<b_rps>>$\sigma$; <<b_rpd>> of 3\,000 \\
+Scramble test: real; max of 20\tablenotemark{a} & <<a_fap_real>>; <<a_fap_band>> & <<b_fap_real>>; <<b_fap_band>> \\
+Per-transit $p$ ($\chi^2$/dof): f.p.; t.a. & <<a_ptr>> & <<b_ptr>> \\
+Per-season $p$ ($\chi^2$/dof): f.p.; t.a. & <<a_pse>> & <<b_pse>> \\
+Odd; even depth & $<<a_odd>>$; $<<a_even>>$ & $<<b_odd>>$; $<<b_even>>$ \\
+Odd--even difference ($\sigma$) & <<a_oe>> & <<b_oe>> \\
+Depth at phase 0.5 & $<<a_ph5>>$ & $<<b_ph5>>$ \\
+Deepest dip elsewhere ($\sigma$) & <<a_deep>> & <<b_deep>> \\
+SAP depth & $<<a_sap>>$ & $<<b_sap>>$ \\
+SAP depth / CROWDSAP & $<<a_sapc>>$ & $<<b_sapc>>$ \\
+Largest dip at $P/2$--$P/10$ epochs ($\sigma$) & <<a_alias>> & <<b_alias>> \\
+Blind BLS rank (range) & <<a_r10>> (1--10\,d)\tablenotemark{b} & 1 (1--40\,d) \\
+Centroid shift: column; row ($\sigma$) & <<a_ccol>>; <<a_crow>> & <<b_ccol>>; <<b_crow>>\tablenotemark{c} \\
+PRF source position ($''$, E; N) & $<<a_locE>>, <<a_locN>>$ & $<<b_locE>>, <<b_locN>>$ \\
+\quad 1$\sigma$ (E; N) & <<a_locsE>>; <<a_locsN>> & <<b_locsE>>; <<b_locsN>> \\
+Target from fitted position: Mahal.; $\chi^2$ ($\sigma$) & <<a_locm>>; <<a_locc>> & <<b_locm>>; <<b_locc>> \\
+Difference-image detection ($\sigma$, calibrated) & <<a_locdet>> & <<b_locdet>> \\
+Neighbours able to cause it; excluded & <<a_locn>>; <<a_locx>> & <<b_locn>>; <<b_locx>> \\
+\enddata
+\tablenotetext{a}{Highest BLS S/N within $P/1.6$--$1.6P$ in each of 20 per-sector-scrambled light curves (Sect.~\ref{sec:scramble}).}
+\tablenotetext{b}{Rank <<a_r15>> over 1--15\,d; see Sect.~\ref{sec:res1630}.}
+\tablenotetext{c}{Driven by Sectors 87--96 alone; see Sect.~\ref{sec:res2606}.}
+\end{deluxetable*}
+
+\begin{deluxetable*}{lccc}
+\tablecaption{Transit fits: posterior medians with 68\% intervals.\label{tab:fit}}
+\tablehead{\colhead{} & \colhead{TOI-1630 inner candidate} & \colhead{TIC 260608820 candidate} & \colhead{TOI-1630\,b (control)}}
+\startdata
+$P$ (d) & $<<a_P>>$ & $<<b_P>>$ & $<<b1630_P>>$ \\
+$T_0$ (BJD$_{\rm TDB}-2457000$) & $<<a_T0>>$ & $<<b_T0>>$ & -- \\
+$R_p/R_\star$ & $<<a_k>>$ & $<<b_k>>$ & -- \\
+$a/R_\star$ & $<<a_aR>>$ & $<<b_aR>>$ & -- \\
+Impact parameter $b$ & $<<a_b>>$ & $<<b_b>>$ & $<<b1630_b>>$ \\
+$T_{14}$ (h) & $<<a_T14>>$ & $<<b_T14>>$ & -- \\
+$(R_p/R_\star)^2$ (ppm) & $<<a_dep>>$ & $<<b_dep>>$ & -- \\
+$R_p$ ($R_\oplus$) & $<<a_Rp>>$ & $<<b_Rp>>$ & $<<b1630_Rp>>$ \\
+$a$ (au) & $<<a_a>>$ & $<<b_a>>$ & -- \\
+Insolation ($S_\oplus$) & $<<a_S>>$ & $<<b_S>>$ & -- \\
+$T_{\rm eq}$ (K)\tablenotemark{a} & $<<a_Teq>>$ & $<<b_Teq>>$ & -- \\
+$\rho_\star$ from the free-density fit (g\,cm$^{-3}$) & $<<a_rhofree>>$ & $<<b_rhofree>>$ & -- \\
+Predicted mass ($M_\oplus$)\tablenotemark{b} & <<a_Mp>> & <<b_Mp>> & -- \\
+Predicted RV semi-amplitude (m\,s$^{-1}$) & <<a_KRV>> & <<b_KRV>> & -- \\
+\enddata
+\tablecomments{TOI-1630\,b was fitted jointly with the inner candidate. $a$ is the semi-major axis, $S_\oplus$ the insolation of the Earth and $T_{\rm eq}$ the equilibrium temperature; insolation and $T_{\rm eq}$ use $a$ from Kepler's third law. $^a$Zero albedo, full heat redistribution. $^b$From the mass--radius relation of \citet{Chen2017}.}
+\end{deluxetable*}
+
+\begin{figure*}
+\plotone{fig_pixel.pdf}
+\caption{Pixel-level localisation. Top: difference image (out of transit minus in transit) divided by the per-pixel noise, for the sector with the clearest signal, in the TESS pixel frame (not north-up). It shows the target (red star), other catalogued stars brighter than $T=17$ (white circles) and the fitted source position (green cross). Single-sector images of 100-ppm signals are noisy; the fit uses all sectors at once. Bottom: the fitted source position on the sky relative to the target (blue cross), with $1\sigma$ and $3\sigma$ contours (green) from the bootstrap (grey dots). Stars able to produce the signal are labelled with their Mahalanobis distance from the fitted position: red if excluded by both tests, orange if not. Grey circles are stars too faint to produce the signal. The first column is the control, TOI-1630\,b.\label{fig:pixel}}
+\end{figure*}
+
+\subsection{TOI-1630: an Earth-sized planet candidate inside TOI-1630\,b}\label{sec:res1630}
+The <<a_ntr>> transits of the 4.574-d signal in <<a_nsec>> sectors between 2019 October and 2024 December have a box depth of $<<a_box>>$\,ppm and S/N <<a_snrfp>> (full-phase $\beta$) or <<a_snrta>> (time-averaging $\beta$). The depth is consistent from transit to transit ($p=0.85$ and 0.13 with the two $\beta$) and from season to season (seasons: <<a_seas>>\,ppm), and between the two cameras that observed the star (<<a_cam>>). There is no odd--even difference (<<a_oe>>$\sigma$), no dip at phase 0.5 ($<<a_ph5>>$\,ppm) and no dip at the extra epochs of $P/2$ to $P/10$; the deepest dip elsewhere in the phase scan is <<a_deep>>$\sigma$. The SAP depth divided by CROWDSAP, $<<a_sapc>>$\,ppm, agrees with the PDCSAP depth. None of 3\,000 randomly phased boxes is as deep (<<a_rps>>$\sigma$), and the real BLS S/N at the period, <<a_fap_real>>, exceeds the highest peak near that period in each of 20 scrambled light curves (maximum <<a_fap_band>>; Fig.~\ref{fig:methods}).
+
+A blind BLS search of the light curve with TOI-1630\,b masked ranks the signal first over 1--10\,d (BLS S/N <<a_blsP>>) and <<a_r15>> over 1--15\,d. Over 1--40\,d it is not in the top ten, which are all red-noise peaks at periods above 15\,d (highest S/N <<a_blsmax>> at <<a_blsmaxP>>\,d). The scramble test shows that such long-period peaks are typical of this light curve, while a peak as high as the candidate's near 4.6\,d is not. Our own blind search would therefore not have found this signal over the widest range, but the SPOC pipeline did, twice.
+
+The transit shape agrees with the star. The free-density fit gives $\rho_\star=<<a_rhofree>>$\,g\,cm$^{-3}$, <<a_rhodiff>>$\sigma$ from the value in Table~\ref{tab:stars}. The candidate has $R_p=<<a_Rp>>\,R_\oplus$ and $b=<<a_b>>$ on a $<<a_a>>$-au orbit, where it receives $<<a_S>>\,S_\oplus$. TOI-1630\,b, fitted jointly, has $R_p=<<b1630_Rp>>\,R_\oplus$, consistent with its TOI value of 2.39\,$R_\oplus$; the period ratio of the pair is 2.636.
+
+The pixel analysis places the source <<a_locm>>$\sigma$ (bootstrap) and <<a_locc>>$\sigma$ (calibrated $\chi^2$) from TOI-1630, with a $1\sigma$ uncertainty of about $4''$. The difference signal is detected at only <<a_locdet>>$\sigma$ after calibration, so the calibrated $\chi^2$ test cannot exclude any star at much more than $3\sigma$. <<a_locx>> of the <<a_locn>> stars able to produce the signal are excluded by both tests. The nearest, a $T=15.6$ star $9''$ away, would need a 6\% eclipse and lies 2.0$\sigma$ from the fitted position. The co-moving neighbour TIC 317597579 lies <<a_co_m>>$\sigma$ from the fitted position by the bootstrap test and <<a_co_c>>$\sigma$ by the calibrated $\chi^2$, so it falls just short of formal exclusion.
+
+TRICERATOPS gives FPP\,$=<<fpp_a>>$ and NFPP\,$=<<nfpp_a>>$ with the speckle contrast curve, and FPP\,$=<<fpp_a0>>$ without it (Table~\ref{tab:fpp}). Almost all of the NFPP comes from one scenario: a planet transiting the co-moving neighbour TIC 317597579, which would need a transit of only 0.1\% of its own light. If that scenario is removed, as the bootstrap test suggests, the FPP becomes about <<fpp_a_noNTP>> and the NFPP about $<<nfpp_a_noNTP>>$, close to the usual validation thresholds. We have not applied the factor by which a second transiting candidate in a system with a confirmed planet is more likely to be real \citep{Lissauer2012,Guerrero2021}; it would lower the FPP further.
+
+\subsection{TIC 260608820: an Earth-sized candidate around a G dwarf}\label{sec:res2606}
+With all 34 sectors, the 4.376-d signal has <<b_ntr>> transits, a box depth of $<<b_box>>$\,ppm and S/N <<b_snrfp>> (full-phase $\beta$) or <<b_snrta>> (time-averaging $\beta$). The three observing seasons give consistent depths (<<b_seas>>; $p=0.36$). It is ranked first by a blind BLS search over 1--40\,d (S/N <<b_bls1>>, against <<b_bls2>> for the next peak at <<b_bls2P>>\,d). None of 3\,000 random phases is as deep (<<b_rps>>$\sigma$), and it beats all 20 scrambled light curves (<<b_fap_real>> against at most <<b_fap_band>>). There is no odd--even difference (<<b_oe>>$\sigma$), no dip at phase 0.5 and no alias, and the SAP depth ($<<b_sap>>$\,ppm) equals the PDCSAP depth. The per-transit depths scatter more than the full-phase $\beta$ allows ($p=2\times10^{-6}$; $p=0.012$ with the time-averaging $\beta$). One transit in Sector 12 is $4.7\sigma$ deep, and removing it changes the mean depth by 3\%. We read this as non-Gaussian noise in individual 2.4-h windows rather than a varying depth, since the seasonal depths agree.
+
+The free-density fit gives $\rho_\star=<<b_rhofree>>$\,g\,cm$^{-3}$, <<b_rhodiff>>$\sigma$ from Table~\ref{tab:stars}. The candidate has $R_p=<<b_Rp>>\,R_\oplus$ and receives $<<b_S>>\,S_\oplus$.
+
+The pixel analysis places the source <<b_locm>>$\sigma$ and <<b_locc>>$\sigma$ from the target, with a $1\sigma$ uncertainty of about $4''$; <<b_locx>> of <<b_locn>> stars able to produce the signal are excluded, and the five not excluded are faint stars within $30''$ that would need eclipses of 16--100\%. One result does not fit this picture. The flux-weighted centroid shows an in-transit row shift of <<b_crow>>$\sigma$ (<<b_crow_rand>>$\sigma$ against random phases). The shift comes entirely from Sectors 87--96 ($0.52\pm0.04$ millipixel there, against $-0.02\pm0.07$ and $-0.02\pm0.05$ in the earlier seasons). With the unmasked detrending it halves, to 3.6$\sigma$ against random phases. Taken at face value, a shift that size would put the source about two pixels from the target. Yet the PRF fit to the Sectors 87--96 difference images alone places the source <<bl_m>>$\sigma$ from the target, and the year-1 and year-3 sectors place it <<be_m>>$\sigma$ from the target. The SPOC Data Validation centroid offset for the TCE was $4.7''$ ($0.9\sigma$). We cannot explain the centroid shift and treat it as an open concern. It is the main reason we regard this candidate as less secure than the TOI-1630 one.
+
+TRICERATOPS gives FPP\,$=<<fpp_b>>$ and NFPP\,$=<<nfpp_b>>$. The FPP is almost entirely the probability of a planet orbiting an unresolved bound companion ($<<sc_b_stp>>$), a scenario that high-resolution imaging would test. The Gaia multi-peak fraction of <<b_ipd>>\% makes such a companion plausible, so imaging is the most important next observation.
+
+\begin{deluxetable*}{lcc}
+\tablecaption{False-positive probabilities from TRICERATOPS.\label{tab:fpp}}
+\tablehead{\colhead{} & \colhead{TOI-1630} & \colhead{TIC 260608820}}
+\startdata
+\multicolumn{3}{l}{\emph{Adopted (speckle for TOI-1630; no imaging for TIC 260608820)}} \\
+FPP & $<<fpp_a>>$ & $<<fpp_b>>$ \\
+NFPP & $<<nfpp_a>>$ & $<<nfpp_b>>$ \\
+Planet on target (TP+PTP+DTP) & $<<sc_a_tgt>>$ & $<<sc_b_tgt>>$ \\
+Planet on unresolved companion (STP) & $<<sc_a_stp>>$ & $<<sc_b_stp>>$ \\
+Planet on resolved neighbour (NTP) & $<<sc_a_ntp>>$ & -- \\
+All eclipsing-binary scenarios & $<<sc_a_eb>>$ & $<<sc_b_eb>>$ \\
+\multicolumn{3}{l}{\emph{TOI-1630 without the contrast curve}} \\
+FPP & $<<fpp_a0>>$ & -- \\
+\enddata
+\tablecomments{Mean and standard deviation of three runs with $10^6$ draws. Scenario names follow \citet{Giacalone2021}: TP, a planet transiting the target; PTP and DTP, the same with light from an unresolved bound or chance-aligned star; STP, a planet transiting an unresolved bound companion; NTP, a planet transiting a resolved neighbour; EB scenarios, eclipsing binaries in the same places; scenario probabilities are from one run.}
+\end{deluxetable*}
+
+\subsection{GJ\,237: an independent recovery}\label{sec:gj237}
+Our channel B also found the 29.29-d TCE on GJ\,237\,A (HIP\,31126\,A, TIC 293689266), which \citet{Fraser2026} first reported on 2026 October 8. We found it independently, before learning of that work, and do not claim it. Our analysis agrees with Fraser's. We get $P=<<gj_P>>$\,d, <<gj_ntr>> transits, and a box depth of $<<gj_dep>>$\,ppm. With the 14.8-d signal in the same light curve masked, the 29.29-d peak is the highest in the 0.7--35-d periodogram (BLS S/N <<gj_fap>>), above the highest peak in each of 20 scrambled light curves (at most <<gj_fapmax>>). TRICERATOPS gives FPP\,$=<<gj_fpp>>$, almost all of it the possibility that the host is GJ\,237\,B, $3.3''$ away; Fraser finds $0.40\pm0.02$ with archival SOAR imaging. Our free-density fit prefers a density about <<gj_rho>> times the TIC value, which a grazing geometry ($b\approx0.89$ with the TIC density) or the denser B would explain, as in Fraser's fits. The 14.8-d signal is the CTOI TIC 293689267.01. The SPOC difference image places it $33''$ from GJ\,237 at $12.9\sigma$, and its odd and even depths differ at $3.7\sigma$, in line with Fraser's conclusion that it is an eclipsing binary on a neighbour.
+
+\subsection{A long-period false positive: TIC 367853801}\label{sec:duo}
+Channel A found two 8-h, 1.1-ppt (parts per thousand) events on TIC 367853801 ($T=9.4$) in Sectors 22 and 56 (BTJD 1918.857 and 2853.402, where BTJD\,$=$\,BJD$_{\rm TDB}-2457000$). The data allow only periods of 311.5, 467.3 or 934.6\,d. The TESS-SPOC 200-s full-frame light curve of Sector 79 shows a third event at BTJD 3476.44 ($1200\pm52$\,ppm), exactly where $P=311.52$\,d predicts it. However, the Sector 22 difference image puts the flux deficit on TIC 367853806 ($T=10.5$, $85''$ away), which has SPOC TCEs at 311.5\,d with 6\% eclipses. The signal is therefore an eclipsing binary blended into the target's aperture. We record it because a duo with a recovered third transit would otherwise look like a strong long-period candidate.
+
+\section{Discussion}\label{sec:disc}
+\subsection{How strong are the candidates?}
+Each signal is a SPOC detection that we recover with consistent depths over five to seven years, in SAP as well as PDCSAP flux, without odd--even differences, secondary eclipses or aliases, from a position consistent with the target, and with a duration that matches the star. Both pass a test, the per-sector scramble, that does not depend on a noise model. One lies in a system with a confirmed planet, which raises its prior probability \citep{Lissauer2012}.
+
+We do not call them validated, for three reasons. Their S/N is modest: 7--10 depending on the noise estimate. The TOI-1630 candidate's FPP meets the usual thresholds (FPP\,$<0.015$, NFPP\,$<10^{-3}$; \citealt{Giacalone2021}) only if the co-moving neighbour is excluded, which our pixel analysis supports at $3.0\sigma$ but not beyond. And TIC 260608820 has no high-resolution imaging, a hint of a close companion in Gaia, and an unexplained centroid shift in its latest season.
+
+\subsection{Observations that would validate them}
+Table~\ref{tab:tt} lists upcoming transits; the full list is in the data release. Both transits are 100--140\,ppm deep and about 2.3\,h long. That is beyond ground-based photometry, but within reach of the CHaracterising ExOPlanet Satellite (CHEOPS) for both stars ($V=9.6$ and 10.7), with a few transits each. Seeing-limited photometry of the neighbours during a transit would remove the remaining neighbour scenarios: they would need eclipses of 6--100\%. For TOI-1630, one such observation of TIC 317597579, which would need a 0.1\% transit, would bring the FPP below the validation threshold. TESS is predicted to observe TOI-1630 again in Sectors 123 and 124 \citep[tess-point;][]{Burke2020}. For TIC 260608820, speckle or adaptive-optics imaging is the first priority. The FFI data of Sectors 61--69 and 97--98 could add about 60 transits, and a dedicated pixel-level study could test the Sector 87--96 centroid shift. The predicted radial-velocity semi-amplitudes, <<a_KRV>> and <<b_KRV>>\,m\,s$^{-1}$, need an extreme-precision spectrograph. For TOI-1630 the existing radial velocities of TOI-1630\,b could constrain the inner candidate.
+
+\begin{deluxetable}{lcccc}
+\tablecaption{Predicted transits.\label{tab:tt}}
+\tablehead{\colhead{Candidate} & \colhead{Epoch} & \colhead{$T_c$ (BJD$_{\rm TDB}-2457000$)} & \colhead{UTC} & \colhead{$\sigma$ (min)}}
+\startdata
+<<ttrows>> \\
+\enddata
+\tablecomments{Epochs counted from the reference epoch $T_0$ of Table~\ref{tab:fit}. Uncertainties are the fit uncertainties multiplied by the full-phase $\beta$.}
+\end{deluxetable}
+
+\subsection{The candidates in context}
+Figure~\ref{fig:context} places the candidates among the 4\,830 transiting planets in the Planetary Systems Composite Parameters table of the NASA Exoplanet Archive \citep[retrieved 2026 December 11;][]{Akeson2013}. Only 19 of them are smaller than $1.25\,R_\oplus$ and orbit a 5000--6000-K star brighter than $V=11$. If confirmed, both candidates would join that small group. TOI-1630 would become a compact pair: an Earth-sized planet at 4.57\,d inside a sub-Neptune at 12.06\,d, with a period ratio of 2.636, away from strong resonances.
+
+\begin{figure}
+\plotone{fig_context.pdf}
+\caption{Radius against period for transiting planets from the NASA Exoplanet Archive (grey), those with 5000--6000-K hosts brighter than $V=11$ (blue), and the two candidates (stars). TOI-1630\,b is shown as a square.\label{fig:context}}
+\end{figure}
+
+\begin{figure*}
+\plotone{fig_methods.pdf}
+\caption{Tests that do not depend on a noise model. Left: depth S/N at every phase of the orbit; the candidate (red) stands out. Middle: box depths at 3\,000 random phases (blue) and at the candidate ephemeris (red). Right: per-sector scramble test: the highest BLS S/N within $P/1.6$--$1.6P$ (grey) and at the candidate period (blue) in each of 20 scrambled light curves, and the real S/N at the period (red).\label{fig:methods}}
+\end{figure*}
+
+\subsection{What we would change in the method}\label{sec:lessons}
+Several choices in our pipeline mattered, and we describe them for others mining the TESS archive.
+\begin{enumerate}
+\item \emph{Use every sector.} Our first vetting pass kept only the 20 most recent sectors per star. For TIC 260608820 that dropped all of the first-year data and reduced the candidate to S/N 5.4, with only 2.4$\sigma$ in the earlier half of those sectors. With all 34 sectors it has 170 transits, S/N 9--10, and ranks first in a blind search. A sector cap is a common way to keep run times down. For shallow signals on stars near the ecliptic poles it removes exactly the data that make a detection.
+\item \emph{Cross-match known signals by sky position.} Our known-signal mask matched TOIs and CTOIs by TIC number. It therefore missed the 2019 CTOI on GJ\,237\,B, which lies in the same TESS pixel as A. TOIs, CTOIs and TCEs within about $1'$ should be cross-matched by period and epoch.
+\item \emph{Calibrate every channel empirically.} Running the single-transit chain on inverted light curves showed that its 22 survivors are at the noise floor. The per-sector scramble test gives a model-independent false-alarm check for periodic signals. Both are cheap and should be standard.
+\item \emph{Veto common-mode systematics.} Counting how many other stars dip within $\pm6$\,h of an event, together with background and centroid flags, removed most single-event false alarms.
+\item \emph{Check duos against neighbours early.} The best-looking long-period duo, with a recovered third transit, was a blended eclipsing binary. A difference image should come before any period analysis.
+\item \emph{Flag bound companions inside the pixel.} TRICERATOPS cannot separate GJ\,237\,A from B. Pairs with matching Gaia parallax and proper motion within $\sim20''$ should be flagged automatically, together with Gaia multi-peak fractions such as that of TIC 260608820.
+\item \emph{Mine the TCE archive further.} Channel B produced all three real candidates from 291 TCEs. Extending it to all $T<11$ dwarfs and to TESS-SPOC FFI targets is the obvious next step.
+\end{enumerate}
+
+\section{Summary}
+\begin{enumerate}
+\item Two periodic signals detected by the SPOC pipeline, neither a TOI, have consistent depths across transits, seasons and cameras, no odd--even difference or secondary eclipse, no detectable alias and the same depth in SAP flux. Their S/N is <<a_snrfp>> and <<b_snrfp>> with the full-phase noise estimate, and both beat every one of 20 per-sector-scrambled light curves.
+\item Around TOI-1630, the 4.574-d signal is a $<<a_Rp>>\,R_\oplus$ candidate interior to the confirmed sub-Neptune TOI-1630\,b. Its FPP is $<<fpp_a>>$, or about <<fpp_a_noNTP>> if the co-moving neighbour TIC 317597579 is excluded.
+\item Around TIC 260608820, the 4.376-d signal is a $<<b_Rp>>\,R_\oplus$ candidate with FPP $<<fpp_b>>$, dominated by unresolved-companion scenarios. An unexplained centroid shift in its latest season and a Gaia multi-peak fraction of <<b_ipd>>\% call for high-resolution imaging.
+\item We independently recover the GJ\,237 candidate of \citet{Fraser2026}, and we document two false positives: a 311.5-d blended eclipsing binary and the 14.8-d CTOI near GJ\,237.
+\item Using all sectors, cross-matching known signals by position, and calibrating every search channel with inverted and scrambled light curves were the changes to our method that mattered most.
+\end{enumerate}
+
+\section*{Acknowledgements}
+This paper includes data collected with the TESS mission, obtained from the MAST data archive at the Space Telescope Science Institute (STScI). Funding for the TESS mission is provided by the NASA Explorer Program. STScI is operated by the Association of Universities for Research in Astronomy, Inc., under NASA contract NAS5--26555. This research has made use of the Exoplanet Follow-up Observation Program (ExoFOP) website and the NASA Exoplanet Archive, which are operated by the California Institute of Technology under contract with NASA. It uses data from the European Space Agency mission Gaia, processed by the Gaia Data Processing and Analysis Consortium. We thank the observers who posted the `Alopeke, SAI and TRES data on ExoFOP, S.~Fraser for making their analysis public, and the authors of the \texttt{ahrazzle/exoplanets} survey.
+
+\emph{Use of AI.} The search, vetting and analysis code, the figures and a first draft of this text were produced with Claude (Anthropic), an AI model, working under the author's direction. The author is responsible for the content. All code and intermediate results are released so that the analysis can be checked independently.
+
+\emph{Data availability.} Candidate parameters, transit times, the code and the intermediate results are available at DOI: to be added.
+
+
+\software{astropy \citep{Astropy2022}, astroquery \citep{Ginsburg2019}, batman \citep{Kreidberg2015}, emcee \citep{ForemanMackey2013}, lightkurve \citep{Lightkurve2018}, TESS\_PRF, tess-point \citep{Burke2020}, TRICERATOPS \citep{Giacalone2021}, wotan \citep{Hippke2019}}
+
+\begin{thebibliography}{}
+\bibitem[ahrazzle(2026)]{ahrazzle2026} ahrazzle 2026, exoplanets, GitHub repository \texttt{ahrazzle/exoplanets}, \texttt{results\_public/followup\_tce.csv} (commit of 2026 November 10)
+\bibitem[Akeson et al.(2013)]{Akeson2013} Akeson, R.~L., Chen, X., Ciardi, D., et al. 2013, PASP, 125, 989
+\bibitem[Andrae et al.(2018)]{Andrae2018} Andrae, R., Fouesneau, M., Creevey, O., et al. 2018, A\&A, 616, A8
+\bibitem[Astropy Collaboration et al.(2022)]{Astropy2022} Astropy Collaboration, Price-Whelan, A.~M., Lim, P.~L., et al. 2022, ApJ, 935, 167
+\bibitem[Bryson et al.(2013)]{Bryson2013} Bryson, S.~T., Jenkins, J.~M., Gilliland, R.~L., et al. 2013, PASP, 125, 889
+\bibitem[Buchhave et al.(2012)]{Buchhave2012} Buchhave, L.~A., Latham, D.~W., Johansen, A., et al. 2012, Nature, 486, 375
+\bibitem[Burke et al.(2020)]{Burke2020} Burke, C.~J., Levine, A., Fausnaugh, M., et al. 2020, TESS-Point, Astrophysics Source Code Library, ascl:2003.001
+\bibitem[Chen \& Kipping(2017)]{Chen2017} Chen, J., \& Kipping, D. 2017, ApJ, 834, 17
+\bibitem[Claret(2017)]{Claret2017} Claret, A. 2017, A\&A, 600, A30
+\bibitem[Crossfield et al.(2025)]{Crossfield2025} Crossfield, I.~J.~M., et al. 2025, AJ, 169, 89
+\bibitem[Foreman-Mackey et al.(2013)]{ForemanMackey2013} Foreman-Mackey, D., Hogg, D.~W., Lang, D., \& Goodman, J. 2013, PASP, 125, 306
+\bibitem[Doos(2026a)]{Doos2026a} Doos, A.~W. 2026a, TOI-802 (HD 47252): Joint Validation of Two Sub-Earth Planets Around a Priority HWO Star, Zenodo, doi:10.5281/zenodo.24992502
+\bibitem[Doos(2026b)]{Doos2026b} Doos, A.~W. 2026b, TOI-1846 c and TOI-220.02: Discovery and Statistical Validation of Two Inner Sub-Earths in Continuous-Viewing-Zone Multi-Planet Systems, Zenodo, doi:10.5281/zenodo.24992953
+\bibitem[Fraser(2026)]{Fraser2026} Fraser, S. 2026, Three small transiting planet candidates from TESS around TOI-678, GJ 237 and TOI-5997, Zenodo, doi:10.5281/zenodo.23249265
+\bibitem[Gaia Collaboration et al.(2016)]{Gaia2016} Gaia Collaboration, Prusti, T., de Bruijne, J.~H.~J., et al. 2016, A\&A, 595, A1
+\bibitem[Gaia Collaboration et al.(2023)]{Gaia2023} Gaia Collaboration, Vallenari, A., Brown, A.~G.~A., et al. 2023, A\&A, 674, A1
+\bibitem[Giacalone et al.(2021)]{Giacalone2021} Giacalone, S., Dressing, C.~D., Jensen, E.~L.~N., et al. 2021, AJ, 161, 24
+\bibitem[Giacalone et al.(2022)]{Giacalone2022} Giacalone, S., Dressing, C.~D., Hedges, C., et al. 2022, AJ, 163, 99
+\bibitem[Ginsburg et al.(2019)]{Ginsburg2019} Ginsburg, A., Sip\H{o}cz, B.~M., Brasseur, C.~E., et al. 2019, AJ, 157, 98
+\bibitem[Guerrero et al.(2021)]{Guerrero2021} Guerrero, N.~M., Seager, S., Huang, C.~X., et al. 2021, ApJS, 254, 39
+\bibitem[Hippke et al.(2019)]{Hippke2019} Hippke, M., David, T.~J., Mulders, G.~D., \& Heller, R. 2019, AJ, 158, 143
+\bibitem[Howell et al.(2011)]{Howell2011} Howell, S.~B., Everett, M.~E., Sherry, W., Horch, E., \& Ciardi, D.~R. 2011, AJ, 142, 19
+\bibitem[Jenkins et al.(2016)]{Jenkins2016} Jenkins, J.~M., Twicken, J.~D., McCauliff, S., et al. 2016, Proc. SPIE, 9913, 99133E
+\bibitem[Katz et al.(2023)]{Katz2023} Katz, D., Sartoretti, P., Guerrier, A., et al. 2023, A\&A, 674, A5
+\bibitem[Kipping(2013)]{Kipping2013} Kipping, D.~M. 2013, MNRAS, 435, 2152
+\bibitem[Kov\'acs et al.(2002)]{Kovacs2002} Kov\'acs, G., Zucker, S., \& Mazeh, T. 2002, A\&A, 391, 369
+\bibitem[Kreidberg(2015)]{Kreidberg2015} Kreidberg, L. 2015, PASP, 127, 1161
+\bibitem[Li et al.(2019)]{Li2019} Li, J., Tenenbaum, P., Twicken, J.~D., et al. 2019, PASP, 131, 024506
+\bibitem[Lightkurve Collaboration et al.(2018)]{Lightkurve2018} Lightkurve Collaboration, Cardoso, J.~V.~d.~M., Hedges, C., et al. 2018, Astrophysics Source Code Library, ascl:1812.013
+\bibitem[Lindegren et al.(2021)]{Lindegren2021} Lindegren, L., Klioner, S.~A., Hern\'andez, J., et al. 2021, A\&A, 649, A2
+\bibitem[Lissauer et al.(2012)]{Lissauer2012} Lissauer, J.~J., Marcy, G.~W., Rowe, J.~F., et al. 2012, ApJ, 750, 112
+\bibitem[Pont et al.(2006)]{Pont2006} Pont, F., Zucker, S., \& Queloz, D. 2006, MNRAS, 373, 231
+\bibitem[Ricker et al.(2015)]{Ricker2015} Ricker, G.~R., Winn, J.~N., Vanderspek, R., et al. 2015, JATIS, 1, 014003
+\bibitem[Safonov et al.(2017)]{Safonov2017} Safonov, B.~S., Lysenko, P.~A., \& Dodin, A.~V. 2017, Astronomy Letters, 43, 344
+\bibitem[Scott et al.(2021)]{Scott2021} Scott, N.~J., Howell, S.~B., Gnilka, C.~L., et al. 2021, Frontiers in Astronomy and Space Sciences, 8, 138
+\bibitem[Smith et al.(2012)]{Smith2012} Smith, J.~C., Stumpe, M.~C., Van Cleve, J.~E., et al. 2012, PASP, 124, 1000
+\bibitem[Stassun et al.(2019)]{Stassun2019} Stassun, K.~G., Oelkers, R.~J., Paegert, M., et al. 2019, AJ, 158, 138
+\bibitem[Stumpe et al.(2012)]{Stumpe2012} Stumpe, M.~C., Smith, J.~C., Van Cleve, J.~E., et al. 2012, PASP, 124, 985
+\bibitem[Tayar et al.(2022)]{Tayar2022} Tayar, J., Claytor, Z.~R., Huber, D., \& van Saders, J. 2022, ApJ, 927, 31
+\bibitem[Torres et al.(2010)]{Torres2010} Torres, G., Andersen, J., \& Gim\'enez, A. 2010, A\&A Rev., 18, 67
+\bibitem[Twicken et al.(2018)]{Twicken2018} Twicken, J.~D., Catanzarite, J.~H., Clarke, B.~D., et al. 2018, PASP, 130, 064502
+\bibitem[Winn et al.(2008)]{Winn2008} Winn, J.~N., Holman, M.~J., Torres, G., et al. 2008, ApJ, 683, 1076
+\end{thebibliography}
+\end{document}
